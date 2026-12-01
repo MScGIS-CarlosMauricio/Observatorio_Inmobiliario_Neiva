@@ -92,6 +92,22 @@ class AutomationTests(unittest.TestCase):
                     job.rpc("oicne_dataset", {}, "SECRET_VALUE")
                 self.assertNotIn("SECRET_VALUE", str(caught.exception))
 
+    def test_legacy_jwt_uses_bearer_authorization(self):
+        class Response:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self):
+                return b"{}"
+
+        with patch.object(job, "urlopen", return_value=Response()) as request_call:
+            job.rpc("oicne_dataset", {"dataset": "ofertas"}, "eyJpayload.signature")
+        request = request_call.call_args.args[0]
+        self.assertEqual(request.get_header("Authorization"), "Bearer eyJpayload.signature")
+
 
 if __name__ == "__main__":
     unittest.main()

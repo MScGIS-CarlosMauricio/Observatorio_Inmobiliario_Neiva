@@ -40,10 +40,13 @@ def public_capture(record: dict, checked_at: datetime) -> dict:
 
 
 def rpc(name: str, payload: dict, key: str) -> dict:
+    headers = {"apikey": key, "Content-Type": "application/json"}
+    if key.startswith("eyJ"):
+        headers["Authorization"] = f"Bearer {key}"
     request = Request(
         f"{URL}/rest/v1/rpc/{name}",
         data=json.dumps(payload, allow_nan=False).encode("utf-8"),
-        headers={"apikey": key, "Content-Type": "application/json"},
+        headers=headers,
         method="POST",
     )
     try:
