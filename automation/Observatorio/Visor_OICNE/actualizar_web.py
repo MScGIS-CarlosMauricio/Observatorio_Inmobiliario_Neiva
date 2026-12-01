@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import base64
 import hashlib
 import json
 import logging
@@ -15,6 +16,27 @@ from datos import feature, normalize, number, point, public_url
 
 LOG = logging.getLogger("oicne.automatico")
 URL = "https://bndaiqiozjvaqbjrypfi.supabase.co"
+
+
+def validate_write_key(key: str) -> None:
+    if key.startswith("sb_publishable_") or not key:
+        raise ValueError("La clave debe ser Secret key o JWT service_role, no publishable.")
+    if not key.startswith("eyJ"):
+        if not key.startswith("sb_secret_"):
+            raise ValueError("Formato de clave Supabase no reconocido.")
+        return
+    try:
+        payload = key.split(".")[1]
+        payload += "=" * (-len(payload) % 4)
+        claims = json.loads(base64.urlsafe_b64decode(payload).decode("utf-8"))
+    except (IndexError, UnicodeDecodeError, ValueError) as error:
+        raise ValueError("La clave JWT de Supabase no es válida.") from error
+    role = claims.get("role")
+    reference = claims.get("ref")
+    if role != "service_role":
+        raise ValueError(f"La clave JWT tiene rol {role!r}; se requiere service_role.")
+    if reference and reference != "bndaiqiozjvaqbjrypfi":
+        raise ValueError("La clave JWT pertenece a otro proyecto Supabase.")
 
 
 def public_capture(record: dict, checked_at: datetime) -> dict:
@@ -65,6 +87,7 @@ def main() -> int:
         raise ValueError("Falta el secreto OICNE_SUPABASE_WRITE_KEY en GitHub Actions.")
     if os.environ.get("OICNE_AUTOMATION_APPROVED") != "true":
         raise ValueError("La autorización de consulta automática no está confirmada.")
+    validate_write_key(key)
     sources = recolectar.read_config()
     if len(sources) != 16:
         raise ValueError("Se requiere el catálogo de 16 fuentes.")

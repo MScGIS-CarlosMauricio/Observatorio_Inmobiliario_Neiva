@@ -1,3 +1,4 @@
+import base64
 import json
 import os
 import unittest
@@ -66,7 +67,7 @@ class AutomationTests(unittest.TestCase):
                 return {"web_publicadas": 1}
             return {"features": [job.public_capture(record(), NOW)]}
         with patch.dict(os.environ, {
-            "OICNE_SUPABASE_WRITE_KEY": "test", "OICNE_AUTOMATION_APPROVED": "true",
+            "OICNE_SUPABASE_WRITE_KEY": "sb_secret_test", "OICNE_AUTOMATION_APPROVED": "true",
         }), patch.object(job.recolectar, "run", side_effect=collect), patch.object(job, "rpc", side_effect=rpc):
             self.assertEqual(job.main(), 1)
         self.assertEqual(set(captured[0]), {"capturas", "estados"})
@@ -75,7 +76,7 @@ class AutomationTests(unittest.TestCase):
 
     def test_publication_error_is_not_silenced(self):
         with patch.dict(os.environ, {
-            "OICNE_SUPABASE_WRITE_KEY": "test", "OICNE_AUTOMATION_APPROVED": "true",
+            "OICNE_SUPABASE_WRITE_KEY": "sb_secret_test", "OICNE_AUTOMATION_APPROVED": "true",
         }), patch.object(job.recolectar, "run", return_value={"sources": []}), patch.object(
             job, "rpc", side_effect=RuntimeError("HTTP 403")
         ):
@@ -107,6 +108,13 @@ class AutomationTests(unittest.TestCase):
             job.rpc("oicne_dataset", {"dataset": "ofertas"}, "eyJpayload.signature")
         request = request_call.call_args.args[0]
         self.assertEqual(request.get_header("Authorization"), "Bearer eyJpayload.signature")
+
+    def test_public_and_non_service_keys_are_rejected_without_exposing_them(self):
+        with self.assertRaisesRegex(ValueError, "no publishable"):
+            job.validate_write_key("sb_publishable_example")
+        with self.assertRaisesRegex(ValueError, "service_role"):
+            payload = base64.urlsafe_b64encode(b'{"role":"anon"}').rstrip(b"=").decode()
+            job.validate_write_key(f"eyJx.{payload}.signature")
 
 
 if __name__ == "__main__":
