@@ -71,7 +71,7 @@ def point(geometry: dict | None) -> dict | None:
 def feature(properties: dict, geometry: dict | None) -> dict:
     clean = {key: properties.get(key) for key in PUBLIC_FIELDS}
     geom = point(geometry)
-    clean["location_status"] = (
+    clean["location_status"] = properties.get("location_status") or (
         "Ubicación de la fuente; precisión no certificada" if geom else "Sin coordenadas verificadas"
     )
     return {"type": "Feature", "geometry": geom, "properties": clean}

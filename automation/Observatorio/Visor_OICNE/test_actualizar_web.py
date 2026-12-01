@@ -68,7 +68,9 @@ class AutomationTests(unittest.TestCase):
             return {"features": [job.public_capture(record(), NOW)]}
         with patch.dict(os.environ, {
             "OICNE_SUPABASE_WRITE_KEY": "sb_secret_test", "OICNE_AUTOMATION_APPROVED": "true",
-        }), patch.object(job.recolectar, "run", side_effect=collect), patch.object(job, "rpc", side_effect=rpc):
+        }), patch.object(job.recolectar, "run", side_effect=collect), patch.object(
+            job, "enrich_locations", side_effect=lambda rows: rows
+        ), patch.object(job, "rpc", side_effect=rpc):
             self.assertEqual(job.main(), 0)
         self.assertEqual(set(captured[0]), {"capturas", "estados"})
         self.assertEqual(len(captured[0]["estados"]), 16)

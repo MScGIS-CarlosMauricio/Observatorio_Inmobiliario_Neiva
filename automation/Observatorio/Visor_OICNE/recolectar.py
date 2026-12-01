@@ -210,6 +210,32 @@ def parse_page(page: str, url: str, source: dict) -> tuple[list[dict], str]:
     parser = JsonLdParser()
     parser.feed(page)
     listings = to_listings(parser.documents, collector_for(source).source, url)
+    locations = {}
+    for document in parser.documents:
+        if isinstance(document, str):
+            try:
+                document = json.loads(document)
+            except json.JSONDecodeError:
+                continue
+        nodes = document.get("@graph", [document]) if isinstance(document, dict) else []
+        for node in nodes:
+            if not isinstance(node, dict):
+                continue
+            geo = node.get("geo")
+            if isinstance(geo, dict) and geo.get("@type") in {"GeoCoordinates", "Place"}:
+                try:
+                    coordinates = [float(geo["longitude"]), float(geo["latitude"])]
+                except (KeyError, TypeError, ValueError):
+                    continue
+                geometry = point({
+                    "type": "Point",
+                    "coordinates": coordinates,
+                })
+                if geometry:
+                    for key in ("@id", "url"):
+                        identifier = str(node.get(key) or "").split("#", 1)[0]
+                        if identifier:
+                            locations[identifier] = geometry
     records = []
     omitted = 0
     for listing in listings:
@@ -217,7 +243,8 @@ def parse_page(page: str, url: str, source: dict) -> tuple[list[dict], str]:
             omitted += 1
             continue
         data = asdict(listing)
-        data.update(source=source["name"], geometry=None)
+        geometry = locations.get(data.get("source_url"))
+        data.update(source=source["name"], geometry=geometry)
         if source["id"] == "santalucia":
             data.update(offer_type="VENTA", price_basis="DESDE")
         else:
