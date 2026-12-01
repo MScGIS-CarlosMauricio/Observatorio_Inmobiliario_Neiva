@@ -1,0 +1,29 @@
+name: Actualizar Web Scraping OICNE
+on:
+  schedule:
+    - cron: '0 11 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: oicne-web-scraping
+  cancel-in-progress: false
+jobs:
+  actualizar:
+    if: vars.OICNE_AUTOMATION_APPROVED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validar actualización
+        working-directory: automation/Observatorio/Visor_OICNE
+        run: python -m unittest -v test_actualizar_web
+      - name: Consultar fuentes y publicar solo anuncios web
+        working-directory: automation/Observatorio/Visor_OICNE
+        env:
+          OICNE_SUPABASE_WRITE_KEY: ${{ secrets.OICNE_SUPABASE_WRITE_KEY }}
+          OICNE_AUTOMATION_APPROVED: ${{ vars.OICNE_AUTOMATION_APPROVED }}
+        run: python actualizar_web.py

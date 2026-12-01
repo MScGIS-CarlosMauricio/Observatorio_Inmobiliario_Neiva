@@ -1,0 +1,100 @@
+{
+  "sources": [
+    {
+      "id": "fincaraiz", "name": "Finca Raíz", "category": "Portales y agregadores",
+      "domain": "www.fincaraiz.com.co", "seed_urls": ["https://www.fincaraiz.com.co/venta/neiva/huila", "https://www.fincaraiz.com.co/arriendo/neiva/huila"],
+      "adapter": "jsonld", "enabled": true, "terms_reviewed": false, "public_access": true,
+      "note": "Resultados de Neiva; requiere verificar páginas de detalle y condiciones de uso."
+    },
+    {
+      "id": "metrocuadrado", "name": "Metrocuadrado", "category": "Portales y agregadores",
+      "domain": "www.metrocuadrado.com", "seed_urls": ["https://www.metrocuadrado.com/inmuebles/venta/neiva/", "https://www.metrocuadrado.com/inmuebles/arriendo/neiva/"],
+      "adapter": "metrocuadrado", "enabled": true, "terms_reviewed": false, "public_access": true,
+      "note": "Adaptador de resultados públicos Next.js basado en el extractor QGIS existente. Captura limitada, no inventario completo."
+    },
+    {
+      "id": "ciencuadras", "name": "Ciencuadras", "category": "Portales y agregadores",
+      "domain": "www.ciencuadras.com", "seed_urls": ["https://www.ciencuadras.com/"],
+      "adapter": "jsonld", "enabled": true, "terms_reviewed": false, "public_access": true,
+      "note": "Seleccionar resultados de Neiva antes de habilitar."
+    },
+    {
+      "id": "properati", "name": "Properati Colombia", "category": "Portales y agregadores",
+      "domain": "www.properati.com.co", "seed_urls": ["https://www.properati.com.co/"],
+      "adapter": "jsonld", "enabled": true, "terms_reviewed": false, "public_access": true,
+      "note": "Verificar vigencia, dominio y resultados de Neiva."
+    },
+    {
+      "id": "mitula", "name": "Mitula / Fincas y Propiedades", "category": "Portales y agregadores",
+      "domain": "casas.mitula.com.co", "seed_urls": ["https://casas.mitula.com.co/"],
+      "adapter": "jsonld", "enabled": true, "terms_reviewed": false, "public_access": true,
+      "note": "Mitula es el dominio suministrado. Nestoria requiere otra URL y revisión independiente. No seguir anuncios a otros dominios."
+    },
+    {
+      "id": "facebook_marketplace", "name": "Facebook Marketplace", "category": "Portales y agregadores",
+      "domain": "www.facebook.com", "seed_urls": ["https://www.facebook.com/marketplace/106042842768775/search/?query=ventas%20y%20arreiendos%20inmuebles"],
+      "adapter": "jsonld", "enabled": true, "terms_reviewed": false, "public_access": false,
+      "note": "Búsqueda documentada de ventas y arrendamientos de inmuebles en Marketplace. Exige inicio de sesión y no se autoriza captura automatizada; no se usan cuentas ni se evaden bloqueos."
+    },
+    {
+      "id": "santamaria", "name": "Inmobiliaria Santamaría Vera", "category": "Inmobiliarias locales",
+      "domain": "www.santamariavera.com", "seed_urls": ["https://www.santamariavera.com/venta", "https://www.santamariavera.com/arriendo"],
+      "adapter": "santamaria", "enabled": true, "terms_reviewed": false, "public_access": true,
+      "note": "Adaptador HTML de tarjetas públicas. robots.txt permite las rutas de venta y arriendo al revisar el 26/10/2026; no equivale a permiso de reutilización."
+    },
+    {
+      "id": "jovel", "name": "Inmobiliaria Jovel Muñoz", "category": "Inmobiliarias locales",
+      "domain": "www.inmobiliariajovelmunoz.com.co", "seed_urls": ["https://www.inmobiliariajovelmunoz.com.co/"],
+      "adapter": "jsonld", "enabled": true, "terms_reviewed": false, "public_access": true,
+      "note": "Verificar catálogo público y páginas de Neiva."
+    },
+    {
+      "id": "rocha", "name": "Rocha Finca Raíz", "category": "Inmobiliarias locales",
+      "domain": "www.ciencuadras.com", "seed_urls": ["https://www.ciencuadras.com/inmobiliaria/rocha-finca-raiz-inmobiliaria-sas-541200"],
+      "adapter": "jsonld", "enabled": true, "terms_reviewed": false, "public_access": true,
+      "note": "Perfil alojado en Ciencuadras; comparte restricciones y debe deduplicarse por URL con el portal."
+    },
+    {
+      "id": "lonja", "name": "Lonja de Propiedad Raíz del Huila y Caquetá", "category": "Inmobiliarias locales",
+      "domain": "www.lonjadelhuilaycaqueta.org.co", "seed_urls": ["https://www.lonjadelhuilaycaqueta.org.co/"],
+      "adapter": "jsonld", "enabled": true, "terms_reviewed": false, "public_access": true,
+      "note": "Gremio/directorio: sus servicios y avalúos no se convierten en ofertas."
+    },
+    {
+      "id": "crb", "name": "Constructora Rodríguez Briñez", "category": "Constructoras",
+      "domain": "crbsas.com", "seed_urls": ["https://crbsas.com/"],
+      "adapter": "jsonld", "enabled": true, "terms_reviewed": false, "public_access": true,
+      "note": "Incluir solo proyectos con municipio Neiva explícito."
+    },
+    {
+      "id": "santalucia", "name": "Constructora Santa Lucía", "category": "Constructoras",
+      "domain": "www.constructorasantalucia.com", "seed_urls": ["https://www.constructorasantalucia.com/"],
+      "adapter": "jsonld", "enabled": true, "terms_reviewed": false, "public_access": true,
+      "note": "Verificar municipio y precio de cada proyecto."
+    },
+    {
+      "id": "conconcreto", "name": "Conconcreto - Vivienda", "category": "Constructoras",
+      "domain": "vivienda.conconcreto.com", "seed_urls": ["https://vivienda.conconcreto.com/proyectos/primavera-verde/"],
+      "adapter": "conconcreto", "enabled": true, "terms_reviewed": false, "public_access": true,
+      "note": "Ficha pública de Primavera Verde, Neiva. Precio y área desde; no representan todas las unidades del proyecto."
+    },
+    {
+      "id": "auces", "name": "Constructora los Auces", "category": "Constructoras",
+      "domain": "www.constructoralosauces.com", "seed_urls": ["https://www.constructoralosauces.com/"],
+      "adapter": "jsonld", "enabled": true, "terms_reviewed": false, "public_access": true,
+      "note": "El enlace recibido apuntaba a Google. Se registra el dominio indicado, pendiente de verificar existencia y titularidad."
+    },
+    {
+      "id": "diariohuila", "name": "Diario del Huila - Clasificados", "category": "Prensa y clasificados",
+      "domain": "clasificados.diariodelhuila.com", "seed_urls": ["https://clasificados.diariodelhuila.com/"],
+      "adapter": "jsonld", "enabled": true, "terms_reviewed": false, "public_access": true,
+      "note": "Solo anuncios inmobiliarios estructurados; no noticias ni datos de contacto."
+    },
+    {
+      "id": "lanacion", "name": "La Nación - Clasificados", "category": "Prensa y clasificados",
+      "domain": "www.lanacion.com.co", "seed_urls": ["https://www.lanacion.com.co/clasificados/"],
+      "adapter": "jsonld", "enabled": true, "terms_reviewed": false, "public_access": true,
+      "note": "No aplicar OCR a avisos impresos ni inferir precios o ubicaciones."
+    }
+  ]
+}
