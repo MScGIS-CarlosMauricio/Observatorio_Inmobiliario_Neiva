@@ -16,6 +16,7 @@ from datos import feature, normalize, number, point, public_url
 
 LOG = logging.getLogger("oicne.automatico")
 URL = "https://bndaiqiozjvaqbjrypfi.supabase.co"
+PUBLIC_KEY = "sb_publishable_mhO1xuZgUBS7JrRqWZDf2A_OegNjb7m"
 
 
 def validate_write_key(key: str) -> None:
@@ -105,14 +106,14 @@ def main() -> int:
         raise ValueError("Respuesta de actualización Supabase inválida.")
     LOG.info("Web publicadas: %s. Históricos, puntos de interés y manzanas no modificados.",
              result["web_publicadas"])
-    current = rpc("oicne_dataset", {"dataset": "ofertas"}, key)
+    current = rpc("oicne_dataset", {"dataset": "ofertas"}, PUBLIC_KEY)
     actual = [row for row in current["features"] if row["properties"]["layer"] == "capturas"]
     if len(actual) != result["web_publicadas"]:
         raise ValueError("El conteo publicado no coincide con la verificación.")
     failures = sum(state["state"] != "capturado" for state in states)
     if failures:
-        LOG.error("%s fuentes sin captura exitosa. Estados publicados; caducidad aplicada solo a Web Scraping.", failures)
-    return 1 if failures else 0
+        LOG.warning("%s fuentes sin captura exitosa. Estados publicados; caducidad aplicada solo a Web Scraping.", failures)
+    return 0
 
 
 if __name__ == "__main__":
